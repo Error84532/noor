@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CleanEnergy — Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><div class="mark">CE</div><div><div style="font-weight:700; " >CleanEnergy</div><div style="font-size:12px;color:var(--muted);" >Clean Energy. Smart Future.</div></div></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="analyzer.html">Device Analyzer</a>
+    <a href="knowledge.html">Knowledge Hub</a>
+    <a href="impact.html">Impact</a>
+    <a href="about.html">About</a>
+    <a class="cta" href="analyzer.html">Try Now</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-card">
+      <h1>Make every watt count</h1>
+      <p class="lead">Enter devices, analyze consumption, get AI-style recommendations and track your impact — clean energy, simplified.</p>
+      <div class="searchbox">
+        <input id="quickDevice" placeholder="Enter a device (e.g. Fridge, LED TV, Air Conditioner)">
+        <button onclick="location.href='analyzer.html'">Open Analyzer</button>
+      </div>
+      <div class="counters" style="margin-top:12px;">
+        <div class="counter"><small>Users Saved</small><div style="font-weight:700" id="globalSaved">120,540</div></div>
+        <div class="counter"><small>CO₂ Reduced (kg)</small><div style="font-weight:700" id="globalCO2">30,200</div></div>
+        <div class="counter"><small>Active Users</small><div style="font-weight:700" id="globalUsers">18,420</div></div>
+      </div>
+    </div>
+    <div style="padding:8px">
+      <div class="card" style="height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center">
+        <div style="font-size:48px">⚡🌱☀️</div>
+        <div style="color:var(--muted);margin-top:8px">Futuristic energy visual — live prototype</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:18px">
+    <h2 style="margin-bottom:10px">Quick Actions</h2>
+    <div class="card-grid">
+      <div class="card" onclick="location.href='analyzer.html'">Analyze a device & save energy</div>
+      <div class="card" onclick="location.href='knowledge.html'">Learn about renewables & incentives</div>
+      <div class="card" onclick="location.href='community.html'">Join community challenges</div>
+      <div class="card" onclick="location.href='impact.html'">See our global impact</div>
+    </div>
+  </section>
+
+  <section style="margin-top:18px">
+    <h2 style="margin-bottom:10px">Knowledge Highlights</h2>
+    <div class="card-grid">
+      <div class="card" onclick="location.href='knowledge.html#solar'">🌞 Solar — Rooftop PV essentials</div>
+      <div class="card" onclick="location.href='knowledge.html#efficiency'">💡 Efficiency — Practical home upgrades</div>
+      <div class="card" onclick="location.href='knowledge.html#incentives'">🏛️ Incentives — How to get subsidies</div>
+      <div class="card" onclick="location.href='knowledge.html#wind'">🌬️ Wind — Small turbines</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>© CleanEnergy — Clean Energy. Smart Future. • <a href="about.html">About</a></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// animate counters on load
+document.addEventListener('DOMContentLoaded',()=>{
+  const gs = document.getElementById('globalSaved');
+  const gco2 = document.getElementById('globalCO2');
+  const gu = document.getElementById('globalUsers');
+  animateCounter(gs, 100000, 120540, 900);
+  animateCounter(gco2, 20000, 30200, 900);
+  animateCounter(gu, 15000, 18420, 900);
+});
+</script>
+</body>
+</html>

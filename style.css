@@ -1,0 +1,58 @@
+:root{
+  --green:#00c853; --electric:#00e5ff; --sun:#ffd600; --bg1:#e8fbf0; --bg2:#f0f8ff;
+  --card:#ffffff; --muted:#61707a; --glass: rgba(255,255,255,0.6);
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(270deg,var(--bg1),var(--bg2));background-size:600% 600%;animation:grad 20s ease infinite;color:#052034}
+@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+header{backdrop-filter: blur(6px);background:linear-gradient(90deg,rgba(255,255,255,0.55),rgba(255,255,255,0.3));padding:14px 28px;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:12px;align-items:center}
+.logo .mark{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--electric));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:0 6px 20px rgba(0,200,83,0.16)}
+nav{display:flex;gap:10px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;transition:all .18s}
+nav a:hover{background:rgba(0,230,255,0.08);color:#022633}
+.cta{background:var(--electric);color:white;padding:10px 14px;border-radius:10px}
+.container{max-width:1200px;margin:28px auto;padding:0 20px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:26px;align-items:center;margin-top:18px}
+.hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.8));padding:24px;border-radius:16px;box-shadow:0 10px 30px rgba(8,20,30,0.06)}
+h1{font-size:34px;margin:0 0 6px}
+.lead{color:var(--muted);margin-bottom:14px}
+.searchbox{display:flex;gap:8px}
+.searchbox input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid #e6f2f7;font-size:15px}
+.searchbox button{padding:10px 16px;border-radius:12px;border:none;background:var(--green);color:white;font-weight:600}
+.counters{display:flex;gap:10px;margin-top:16px}
+
+/* Cards */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+.card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 10px 30px rgba(8,20,30,0.06);cursor:pointer;transition:transform .22s ease,box-shadow .22s;border:1px solid rgba(0,0,0,0.03)}
+.card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 18px 40px rgba(8,20,30,0.09);border:1px solid rgba(0,230,255,0.12)}
+
+/* Knowledge popup */
+.popup{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:120;padding:24px}
+.popup.active{display:flex}
+.popup .box{background:white;border-radius:14px;padding:22px;max-width:900px;width:100%;max-height:90vh;overflow:auto;position:relative;animation:pop .36s ease}
+@keyframes pop{from{transform:translateY(16px) scale(.98);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.close{position:absolute;right:16px;top:12px;border:none;background:var(--electric);color:white;padding:8px 10px;border-radius:10px;cursor:pointer}
+
+/* Analyzer */
+.form-row{display:flex;gap:10px;margin-top:12px;align-items:center}
+.select,input[type=number]{padding:10px;border-radius:10px;border:1px solid #e6f2f7}
+.result-cards{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+
+/* Community */
+.leaderboard{display:flex;flex-direction:column;gap:8px}
+.leader{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:10px;background:linear-gradient(90deg,#fff,#fbfff8);box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+
+/* Impact counters */
+.counters-hero{display:flex;gap:12px;align-items:center}
+.counter{background:linear-gradient(180deg,#fff,#f7fff3);padding:12px;border-radius:12px;text-align:center;min-width:140px}
+
+/* footer */
+footer{margin-top:36px;padding:28px 20px;text-align:center;color:var(--muted);font-size:14px}
+
+/* small responsive */
+@media (max-width:980px){.hero{grid-template-columns:1fr}.card-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media (max-width:560px){.hero{grid-template-columns:1fr}.searchbox{flex-direction:column}nav{display:none}}

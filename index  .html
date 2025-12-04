@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Knowledge Hub — CleanEnergy</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header>
+  <div class="logo"><div class="mark">CE</div><div><div style="font-weight:700;" >CleanEnergy</div><div style="font-size:12px;color:var(--muted); " >Knowledge Hub</div></div></div>
+  <nav><a href="index.html">Home</a><a href="analyzer.html">Analyzer</a><a href="knowledge.html">Knowledge</a><a class="cta" href="analyzer.html">Try Now</a></nav>
+</header>
+<main class="container">
+  <div class="hero-card">
+    <h1>Knowledge Hub — Professional Guides</h1>
+    <p class="lead">Deep, reliable and up-to-date information about renewable energy, energy efficiency, and incentives.</p>
+
+    <div class="card-grid" style="margin-top:16px">
+      <div class="card" onclick="openKnowledge('solar')"><h3>🌞 Solar Energy</h3><p>Rooftop PV, components & payback data</p></div>
+      <div class="card" onclick="openKnowledge('wind')"><h3>🌬️ Wind Energy</h3><p>Small turbines & community wind</p></div>
+      <div class="card" onclick="openKnowledge('hydro')"><h3>💧 Hydro Power</h3><p>Micro-hydro systems explained</p></div>
+      <div class="card" onclick="openKnowledge('efficiency')"><h3>💡 Efficiency</h3><p>Insulation, appliances, LED & more</p></div>
+      <div class="card" onclick="openKnowledge('incentives')"><h3>🏛️ Incentives</h3><p>Grants, rebates & net-metering</p></div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>Reliable Sources & Data</h3>
+      <p style="color:var(--muted)">This hub compiles insights from IEA, UN, US DOE, and peer-reviewed research to deliver clear, actionable guidance for homeowners and communities.</p>
+    </div>
+  </div>
+</main>
+<div class="popup" id="knowledgePopup"><div class="box" id="knowledgeBox"><button class="close" onclick="closeKnowledge()">Close</button><div id="knowledgeContent"></div></div></div>
+<footer>© CleanEnergy</footer>
+<script src="js/main.js"></script>
+<script>
+const guides = {
+  solar:`<h2>Solar Photovoltaics — Quick Professional Guide</h2>
+  <p>Solar PV systems convert sunlight into electricity using modules, inverters and mounting systems.</p>
+  <h4>Key facts</h4>
+  <ul><li>Modules: Mono/Polycrystalline (efficiency 15–22%)</li><li>Inverters: string vs microinverters</li><li>Typical payback: 3–8 years depending on incentives & electricity prices</li></ul>
+  <h4>Installation checklist</h4><ol><li>Roof orientation & shading analysis</li><li>Structural verification</li><li>Grid interconnection & permits</li></ol>
+  <p style="color:var(--muted)">Sources: IEA, NREL, industry whitepapers.</p>`,
+  wind:`<h2>Small Wind — Professional Overview</h2><p>Small wind turbines can supplement energy in rural / coastal areas with steady wind speeds (≥5 m/s).</p><ul><li>Site wind assessment</li><li>Turbine siting & height</li><li>Maintenance & grid connection</li></ul>`,
+  hydro:`<h2>Micro-hydro Systems</h2><p>Micro-hydro uses flow and head to generate electricity; ideal for stream/river sites.</p><ul><li>Assess flow (m³/s) & head (m)</li><li>Turbine selection: Pelton, Turgo, Kaplan</li></ul>`,
+  efficiency:`<h2>Energy Efficiency — Practical Upgrades</h2><ul><li>LED lighting, daylighting</li><li>Insulation & air sealing</li><li>Efficient HVAC with smart thermostats</li><li>Appliance upgrades (ENERGY STAR)</li></ul>`,
+  incentives:`<h2>Incentives & Financing</h2><p>Common incentives: tax credits, upfront rebates, net-metering and feed-in tariffs. Financing options include green loans and PACE programs.</p>`
+};
+
+function openKnowledge(k){
+  document.getElementById('knowledgeContent').innerHTML = guides[k] || '<p>Coming soon</p>';
+  document.getElementById('knowledgePopup').classList.add('active');
+}
+function closeKnowledge(){ document.getElementById('knowledgePopup').classList.remove('active'); }
+</script></body></html>

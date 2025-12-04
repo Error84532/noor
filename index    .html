@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Device Analyzer — CleanEnergy</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header>
+    <div class="logo"><div class="mark">CE</div><div><div style="font-weight:700; " >CleanEnergy</div><div style="font-size:12px;color:var(--muted) ; " >Device Analyzer</div></div></div>
+  <nav><a href="index.html">Home</a><a href="analyzer.html">Analyzer</a><a href="knowledge.html">Knowledge</a><a class="cta" href="analyzer.html">Analyze</a></nav> 
+</header>
+<main class="container">
+  <div class="hero-card">
+    <h1>Device Analyzer</h1>
+    <p class="lead">Enter the device details or pick from common devices. Get immediate kWh and CO₂ estimates plus professional suggestions.</p>
+
+    <div style="margin-top:12px" class="form-row">
+      <select id="deviceSelect" class="select">
+        <option value="">-- Choose a common device --</option>
+        <option>LED Bulb — 10W</option><option>Fridge — 150W</option>
+        <option>Air Conditioner — 1500W</option><option>Laptop — 60W</option>
+        <option>Washing Machine — 500W</option><option>LED TV — 120W</option>
+      </select>
+      <input id="watt" type="number" placeholder="Wattage (W)" />
+      <input id="hours" type="number" placeholder="Hours / day" />
+      <button class="cta" id="calcBtn">Calculate</button>
+    </div>
+
+    <div class="result-cards" id="results">
+      <div class="card" style="min-width:220px">
+        <div style="color:var(--muted)">Estimated kWh / day</div>
+        <div style="font-weight:700;font-size:18px" id="kwh">0</div>
+      </div>
+      <div class="card" style="min-width:220px">
+        <div style="color:var(--muted)">CO₂ (kg) / day</div>
+        <div style="font-weight:700;font-size:18px" id="co2">0</div>
+      </div>
+      <div class="card" style="min-width:220px">
+        <div style="color:var(--muted)">Daily Savings Tip</div>
+        <div id="tip" style="font-weight:600">—</div>
+      </div>
+    </div>
+
+    <section style="margin-top:18px">
+      <h3>Professional Recommendations</h3>
+      <div id="recCards" class="card-grid"></div>
+    </section>
+
+    <section style="margin-top:18px">
+      <h3>Your Session</h3>
+      <div id="sessionList"></div>
+    </section>
+
+  </div>
+</main>
+<footer>© CleanEnergy</footer>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('deviceSelect').addEventListener('change', (e)=>{
+  const val = e.target.value;
+  if(!val) return;
+  const w = parseInt(val.split('—')[1]);
+  document.getElementById('watt').value = w;
+});
+document.getElementById('calcBtn').addEventListener('click', ()=>{
+  const watts = parseFloat(document.getElementById('watt').value)||0;
+  const hours = parseFloat(document.getElementById('hours').value)||0;
+  const kwh = calcConsumption(watts,hours);
+  const co2 = calcCO2(kwh);
+  document.getElementById('kwh').textContent = kwh.toFixed(2) + ' kWh';
+  document.getElementById('co2').textContent = co2.toFixed(2) + ' kg';
+  // tips
+  const tips = [];
+  if(watts>1000) tips.push('High-power device: reduce usage hours & use schedule timers.');
+  if(watts>100 && watts<1000) tips.push('Consider upgrading to energy-efficient models (A++/ENERGY STAR).');
+  if(watts<100) tips.push('Use smart plugs to auto-shut standby loads.');
+  document.getElementById('tip').textContent = tips[0] || 'Consider device scheduling and energy-efficient replacements.';
+
+  // populate rec cards
+  const rec = document.getElementById('recCards'); rec.innerHTML='';
+  rec.innerHTML += `<div class="card"><strong>Efficient Model</strong><div style="color:var(--muted)">Estimate: Save ~30–50% by upgrading</div></div>`;
+  rec.innerHTML += `<div class="card"><strong>Operational Tip</strong><div style="color:var(--muted)">Run during off-peak hours & use eco modes</div></div>`;
+  rec.innerHTML += `<div class="card"><strong>Smart Devices</strong><div style="color:var(--muted)">Smart thermostats & timers reduce waste</div></div>`;
+
+  // add to session list (localStorage)
+  let session = JSON.parse(localStorage.getItem('ce_session')||'[]');
+  session.unshift({watts,hours,kwh,co2,dt:Date.now()});
+  localStorage.setItem('ce_session', JSON.stringify(session));
+  renderSession();
+});
+
+function renderSession(){ const s = JSON.parse(localStorage.getItem('ce_session')||'[]'); const el = document.getElementById('sessionList'); el.innerHTML=''; s.slice(0,8).forEach(it=>{ const d = new Date(it.dt); el.innerHTML += `<div class=\"card\" style=\"margin-top:8px\"><strong>${it.watts}W — ${it.hours}h/day</strong><div style=\"color:var(--muted)\">${it.kwh.toFixed(2)} kWh/day • ${it.co2.toFixed(2)} kg CO2</div><div style=\"font-size:12px;color:var(--muted)\">${d.toLocaleString()}</div></div>` }) }
+document.addEventListener('DOMContentLoaded', renderSession);
+</script>
+</body></html>
